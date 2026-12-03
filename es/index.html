@@ -175,6 +175,27 @@ button:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
 .day .eyebrow { display:none; }
 .contact { color:var(--muted); font-size:.78em; text-align:center; border-top:1px solid var(--line); padding-top:1em; margin:.6em 0 0 !important; }
 .contact a { color:var(--red); text-underline-offset:3px; display:inline-block; padding-block:.5em; overflow-wrap:anywhere; }
+
+/* Restart: a small labelled button at the end of the title bar on every screen, with a confirmation box */
+.bar-in { display:flex; align-items:center; gap:6px; }
+.prog { flex:1 1 auto; min-width:0; }
+.brand { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.bar-act { flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:52px; min-height:48px;
+  margin-right:-8px; padding:2px 4px; font:inherit; font-size:.66rem; letter-spacing:.03em; color:var(--red); background:none; border:none; border-radius:10px; cursor:pointer; }
+.bar-act svg { width:21px; height:21px; }
+.bar-act:focus-visible { outline:3px solid var(--red); outline-offset:1px; }
+@media (max-width:420px) { .prog { gap:10px; } .brand { font-size:.9rem; letter-spacing:.01em; } .dots { gap:5px; } }
+@media (max-width:370px) { .prog { gap:8px; } .dots { gap:4px; } }
+@media (max-width:340px) { .brand { font-size:.8rem; letter-spacing:0; } .dots { gap:3px; } .bar-act { min-width:46px; } }
+.restart-dlg { width:min(21rem, calc(100% - 32px)); padding:1.5em 1.25em 1.1em; border:1px solid var(--line); border-radius:18px;
+  background:var(--paper); color:var(--ink); font-family:var(--body); text-align:center; box-shadow:0 18px 50px rgba(40,20,10,.25); }
+.restart-dlg::backdrop { background:rgba(42,33,28,.35); }
+.rs-icon { width:52px; height:52px; margin:0 auto .5em; border-radius:50%; display:grid; place-items:center; background:var(--done-bg); color:var(--red); }
+.rs-icon svg { width:26px; height:26px; }
+.restart-dlg h2 { font-size:1.3rem; margin:0 0 .45em; color:var(--ink); }
+.restart-dlg p { margin:0 0 1.2em; color:var(--muted); font-size:.98rem; line-height:1.45; text-wrap:pretty; }
+.rs-row { display:flex; flex-direction:column; gap:8px; }
+.rs-row .btn { width:100%; min-height:50px; }
 </style>
 
 <div class="bar"><div class="bar-in">
@@ -182,6 +203,7 @@ button:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
     <span class="brand">Novena del Abandono</span>
     <span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </button>
+  <button type="button" class="bar-act" id="restart-btn" aria-label="Comenzar la novena de nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 3.5v4.8h4.8"/></svg><span aria-hidden="true">Reiniciar</span></button>
 </div></div>
 
 <main>
@@ -443,6 +465,15 @@ button:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
   <div class="nav"><button type="button" class="btn" data-go="day9">&larr; Día 9</button><button type="button" class="btn" data-go="intro">Tus nueve días</button></div>
 </section>
 </main>
+<dialog class="restart-dlg" id="restart-dlg" aria-labelledby="rs-h">
+  <div class="rs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 3.5v4.8h4.8"/></svg></div>
+  <h2 id="rs-h">¿Comenzar la novena de nuevo?</h2>
+  <p>Esto borra las marcas de los nueve días y tus cuentas. Volverás a empezar en el Día&nbsp;1.</p>
+  <div class="rs-row">
+    <button type="button" class="btn danger rs-yes">Sí, comenzar de nuevo</button>
+    <button type="button" class="btn rs-no">Conservar mi avance</button>
+  </div>
+</dialog>
 <dialog class="ios-help" id="ios-help" aria-labelledby="ios-h">
   <div class="ios-in">
     <p class="ios-eyebrow">Guardar en tu celular</p>
@@ -623,6 +654,14 @@ button:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
   document.getElementById('reset-yes').addEventListener('click', () => { state.done = {}; state.beads = {}; save(); paint(); conf.hidden = true; resetBtn.hidden = false; window.scrollTo(0,0); });
   document.getElementById('bigger').addEventListener('click', () => { state.fs = Math.min(2, +(state.fs + .12).toFixed(2)); applySize(); save(); });
   document.getElementById('smaller').addEventListener('click', () => { state.fs = Math.max(1, +(state.fs - .12).toFixed(2)); applySize(); save(); });
+  // Restart from any screen: ask first, then clear everything and return to the welcome page.
+  const rs = document.getElementById('restart-dlg');
+  const askRestart = () => { if (rs.showModal) rs.showModal(); else rs.setAttribute('open', ''); rs.querySelector('.rs-no').focus(); };
+  const closeRestart = () => { if (rs.close) rs.close(); else rs.removeAttribute('open'); };
+  document.getElementById('restart-btn').addEventListener('click', askRestart);
+  rs.addEventListener('click', e => { if (e.target === rs) closeRestart(); });
+  rs.querySelector('.rs-no').addEventListener('click', closeRestart);
+  rs.querySelector('.rs-yes').addEventListener('click', () => { state.done = {}; state.beads = {}; save(); paint(); closeRestart(); show('intro', true); });
   const hashView = (location.hash || '').slice(1);
   applySize(); paint();
   show(sections.some(s => s.id === hashView) ? hashView : home(), false);

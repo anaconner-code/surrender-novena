@@ -113,6 +113,12 @@ from the priory (asked mid-November 2026).
 
 ## Done
 
+* **Restart button on every screen** (2026-12-03): small labelled ↺ Restart /
+  Reiniciar at the end of the title bar, with a confirmation box. Chosen over
+  a line at the bottom of each page or a Menu. The title shrinks slightly on
+  phones to make room (drops "The" below 340px wide). Not yet done: pinning
+  the title bar so it stays visible while scrolling.
+
 * **Automatic Spanish** (2026-12-03): a phone whose first language is
   Spanish goes to /es/ on its first visit, unless a novena was already begun
   in English. The language links set a remembered choice (`novena-lang` in
