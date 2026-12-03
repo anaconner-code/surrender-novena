@@ -1,6 +1,6 @@
 // Offline support: keep a copy of the page, icons and fonts on the phone.
-// Bump VERSION whenever index.html changes so phones pick up the new copy.
-const VERSION = 'novena-v10';
+// Bump VERSION whenever index.html or es/index.html changes so phones pick up the new copy.
+const VERSION = 'novena-v11';
 const CORE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -22,11 +22,13 @@ self.addEventListener('fetch', e => {
   if (new URL(req.url).pathname.startsWith('/_vercel/')) return;
 
   // The page itself: try the network first so edits show up, fall back to the saved copy offline.
+  // English and Spanish are saved separately, so one never replaces the other.
   if (req.mode === 'navigate') {
+    const key = new URL(req.url).pathname.startsWith('/es') ? '/es/' : '/';
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('/', copy)); return res; })
-        .catch(() => caches.match('/'))
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(key, copy)); } return res; })
+        .catch(() => caches.match(key).then(hit => hit || caches.match('/')))
     );
     return;
   }
