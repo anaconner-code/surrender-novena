@@ -101,7 +101,6 @@ domain address needs ImprovMX Premium (~$9/month) or Google Workspace
   differently (its Day 5 starts mid-thought; some English Day 9 text is in its
   Day 7). Consider a fresh Latin American translation from the Italian.
 * **Share preview image** (`og-image.png`) is the English one.
-* **Offer Spanish automatically** to phones set to Spanish on a first visit.
 * Progress is shared between the two languages (same phone, same ticks).
 
 ## Priory translation (English)
@@ -113,6 +112,12 @@ from the priory (asked mid-November 2026).
 ---
 
 ## Done
+
+* **Automatic Spanish** (2026-12-03): a phone whose first language is
+  Spanish goes to /es/ on its first visit, unless a novena was already begun
+  in English. The language links set a remembered choice (`novena-lang` in
+  the phone's storage) that always wins. Chosen over a "would you prefer
+  Spanish?" banner.
 
 * **Spanish version** (2026-12-02): /es, Latin American Spanish, Ediciones 72
   text, "Leer en español" link on the English nine-days page.

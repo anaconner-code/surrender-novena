@@ -22,6 +22,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Novena">
 <meta name="description" content="La Novena del Abandono, nueve días, un día por pantalla.">
+<script>
+// Language: arriving here counts as choosing Spanish, unless English was chosen before.
+// The "Read in English" link records English as the choice.
+(function(){
+  try { if (!localStorage.getItem('novena-lang')) localStorage.setItem('novena-lang', 'es'); } catch(e) {}
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.lang-link');
+    if (a) try { localStorage.setItem('novena-lang', a.getAttribute('lang')); } catch(_) {}
+  });
+})();
+</script>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">

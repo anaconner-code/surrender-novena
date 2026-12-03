@@ -22,6 +22,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Novena">
 <meta name="description" content="The nine-day Surrender Novena, one day per screen.">
+<script>
+// Language: a phone set to Spanish goes to /es/ on its first visit, unless a novena has already been begun here.
+// A choice made with the "Leer en español" / "Read in English" links is remembered and always wins.
+(function(){
+  try {
+    var KEY = 'novena-lang', pref = localStorage.getItem(KEY);
+    if (!pref) {
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var begun = false;
+      try { var s = JSON.parse(localStorage.getItem('novena')) || {}; begun = Object.keys(s.done || {}).length > 0 || Object.keys(s.beads || {}).length > 0; } catch(e) {}
+      pref = (first.slice(0, 2) === 'es' && !begun) ? 'es' : 'en';
+      localStorage.setItem(KEY, pref);
+    }
+    if (pref === 'es' && !location.hash && !/^\/es(\/|$)/.test(location.pathname)) location.replace('/es/');
+  } catch(e) {}
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.lang-link');
+    if (a) try { localStorage.setItem('novena-lang', a.getAttribute('lang')); } catch(_) {}
+  });
+})();
+</script>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
