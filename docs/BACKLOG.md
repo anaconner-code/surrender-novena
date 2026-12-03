@@ -89,7 +89,33 @@ domain address needs ImprovMX Premium (~$9/month) or Google Workspace
 
 ---
 
+## Spanish version (live at /es since 2026-12-02)
+
+* **Permission from Ediciones 72.** The readings and Prayer to Mary are
+  theirs (© 2017), credited on each day. Write to ask; swap the text if they
+  say no.
+* **Check the phone guide on real Spanish phones.** The menu names
+  ("Agregar a inicio", "Agregar a la pantalla principal", "Instalar app")
+  are a best guess and can vary by phone and system version.
+* **Days don't line up with the English.** Ediciones 72 arranges the passages
+  differently (its Day 5 starts mid-thought; some English Day 9 text is in its
+  Day 7). Consider a fresh Latin American translation from the Italian.
+* **Share preview image** (`og-image.png`) is the English one.
+* **Offer Spanish automatically** to phones set to Spanish on a first visit.
+* Progress is shared between the two languages (same phone, same ticks).
+
+## Priory translation (English)
+
+Silverstream Priory's 2025 translation is in the local mockup
+`preview-priory-translation.html`, not on the live site. Waiting to hear back
+from the priory (asked mid-November 2026).
+
+---
+
 ## Done
+
+* **Spanish version** (2026-12-02): /es, Latin American Spanish, Ediciones 72
+  text, "Leer en español" link on the English nine-days page.
 
 * **Redesign** (2026-11-16): opens on today's prayer, daily Mary prayer with
   image, both hearts on every day, one "I have prayed" button, save
